@@ -26,7 +26,7 @@ FFBE_localization/
 ├── release_repack/                   # Final build output (patched & signed APK + latest.json + deduplicated data_*.zip packs)
 ├── save_editor_web/                  # Local browser save editor (index.html + names.json localized name dictionary)
 ├── source/
-│   ├── apk/                          # Official APK to patch (e.g., exvius-offline-v0.1.92.apk)
+│   ├── apk/                          # Official APK to patch (downloaded from the selected channel's latest.json)
 │   ├── archive/                      # Extracted GL localization assets from FFBE_GL.zip (auto-extracted, defaults to zh)
 │   ├── offline/                      # Clean base extracted from release/ (native / static reference baseline)
 │   └── FFBE_GL.zip                   # Archived GL multi-language CDN package (repacked to .zip from the Internet Archive .rar)
@@ -122,7 +122,7 @@ When running Step `1` (or full build `0`), [sync_release.py](scripts/sync_releas
 - Beta: [Elvlin/exvius-offline-beta](https://github.com/Elvlin/exvius-offline-beta)
 
 > [!NOTE]
-> You do not need to manually download the individual `.zip` data packs or the base APK. [sync_release.py](scripts/sync_release.py) automatically verifies and downloads (multi-threaded with resume support) all missing `.zip` packs into `release/` and the matching APK into `source/apk/`, and cleans up obsolete packs.
+> You do not need to manually download the individual `.zip` data packs or the base APK. [sync_release.py](scripts/sync_release.py) reads their current URLs from the selected channel's `latest.json`, then verifies and downloads (multi-threaded with resume support) all missing `.zip` packs into `release/` and the matching APK into `source/apk/`, and cleans up obsolete packs. Release tag names and asset URLs can change as upstream updates; no direct APK or data-pack URL is hardcoded in this guide.
 
 #### (2) Prepare the Archived GL Assets (`source/FFBE_GL.zip`)
 
