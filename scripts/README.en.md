@@ -24,6 +24,11 @@ This directory contains the full suite of automation scripts and tools for FFBE 
     - `c`: Clear `work/` and `release_repack/`
     - `q`: Quit
 
+- **[build_all.sh](build_all.sh)**: Cross-platform Bash port of `build_all.ps1` (Linux/macOS) with the same actions, flags, defaults, and output layout.
+  - `./setup_env.sh` creates `../.venv`, installs [requirements.txt](requirements.txt), and checks Java/keytool/bundled tools.
+  - `./build_all.sh` (menu) or `./build_all.sh 0|1..9|a|s|c` (direct action); supports `--channel`, `--no-fetch-latest`, and the three multiplier flags.
+  - `FFBE_RELEASE_DIR`, `FFBE_WORK_DIR`, `FFBE_REPACK_DIR`, `FFBE_ARCHIVE_ZIP`, `FFBE_ARCHIVE_DIR`, and `FFBE_OFFLINE_ROOT` override the default paths.
+
 ### 1.2 Python Build Scripts
 
 | Order | Script | Role |

@@ -34,7 +34,10 @@ FFBE_localization/
 └── scripts/                          # All build, patching, and helper scripts
     ├── README.md                     # Detailed script parameters & maintenance guide (Chinese)
     ├── README.en.md                  # Detailed script parameters & maintenance guide (English)
-    ├── build_all.ps1                 # Unified PowerShell interactive menu / CLI entry point
+    ├── build_all.ps1                 # Unified PowerShell interactive menu / CLI entry point (Windows)
+    ├── build_all.sh                  # Cross-platform Bash equivalent (Linux / macOS)
+    ├── setup_env.sh                  # Creates .venv and checks Python/Java/tools (Linux / macOS)
+    ├── requirements.txt              # Python dependencies (cryptography)
     ├── custom_banners/               # 4 supplementary Chinese exchange shop banner PNGs
     ├── zh_patch_dict.json            # Incremental translation dictionary for entries missing from the archive (9,022 entries)
     ├── ffbe_zh.keystore              # Fixed APK signing keystore (ensures upgrade installs keep save data)
@@ -77,9 +80,34 @@ FFBE_localization/
 
 ## Requirements
 
-- **OS**: Windows (PowerShell 5.1+ / 7+) for `build_all.ps1` (individual `.py` scripts are cross-platform)
+- **OS**: Windows (PowerShell 5.1+ / 7+) for `build_all.ps1`, or Linux/macOS for `build_all.sh` (individual `.py` scripts are cross-platform)
 - **Python**: 3.10+ with `cryptography` (`pip install cryptography`) for AES-128 encryption/decryption
 - **Java (JDK 11+)**: `java` and `keytool` in `PATH` for `apktool.jar`, `uber-apk-signer.jar`, and keystore generation
+
+### Linux / macOS
+
+A Bash port of the unified entry point is provided, so PowerShell is not required:
+
+```bash
+cd scripts
+./setup_env.sh     # creates ../.venv, installs requirements, verifies java/keytool/tools
+./build_all.sh     # same interactive menu as build_all.ps1
+```
+
+Non-interactive examples:
+
+```bash
+./build_all.sh 0                                      # full build (steps 1-9)
+./build_all.sh 7 --drop-rate-mult 2 --drop-count-mult 5 --lapis-mult 1
+./build_all.sh 8
+./build_all.sh a                                      # patch + sign APK
+./build_all.sh s                                      # coverage report
+```
+
+`build_all.sh` auto-uses `../.venv/bin/python` when present (override with `PYTHON=...`). Paths can also be redirected with `FFBE_RELEASE_DIR`, `FFBE_WORK_DIR`, `FFBE_REPACK_DIR`, `FFBE_ARCHIVE_ZIP`, `FFBE_ARCHIVE_DIR`, and `FFBE_OFFLINE_ROOT` (handy when the data must live on a scratch disk).
+
+> [!IMPORTANT]
+> Disk space: the official packs are ~21.6 GB compressed / ~22.9 GB installed, and a full build additionally needs `source/offline`, `work/`, and `release_repack/`. Budget **60 GB+** of free space. The archived GL source (`ffbe_gl_contentserver_archive.rar`) is ~31.3 GB by itself.
 
 ---
 
